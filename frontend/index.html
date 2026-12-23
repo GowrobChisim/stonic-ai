@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STONIC AI — AURA CORE</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◈</span><div><b>STONIC AI</b><small>AURA CORE / LOCAL SYSTEM</small></div></div>
+      <div class="system"><i></i> SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">PERSONAL INTELLIGENCE INTERFACE</p>
+      <h1>Good evening.</h1>
+      <p class="sub">Your system is ready. What shall we work on?</p>
+
+      <div class="orb-wrap" id="orbWrap">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <div class="orb"><div class="orb-core"></div><div class="orb-shine"></div></div>
+        <div class="orbit-dot"></div>
+      </div>
+
+      <div class="state" id="state">STANDBY</div>
+      <p class="hint" id="hint">AURA is listening for your next instruction.</p>
+      <div class="wave" id="wave" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+
+    <section class="console">
+      <div class="conversation" id="conversation">
+        <div class="message aura-message"><small>AURA</small><p>Core systems initialized. Voice output is ready when configured.</p></div>
+      </div>
+      <form id="chatForm">
+        <input id="messageInput" autocomplete="off" placeholder="Type a message to AURA..." maxlength="1200">
+        <button class="send" type="submit" aria-label="Send">↑</button>
+      </form>
+      <div class="actions">
+        <button id="demoSpeak" class="secondary">TEST VOICE</button>
+        <button id="listenButton" class="primary">◉ &nbsp; LISTENING DEMO</button>
+      </div>
+    </section>
+
+    <footer><span>SECURE LOCAL SESSION</span><span>BUILD 0.1.0 · PHASE 1</span></footer>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/visualizer.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
