@@ -9,7 +9,73 @@
 </head>
 <body>
   <div class="grid-bg"></div>
-  <main class="shell">
+
+<!-- AUTH SCREEN -->
+<section class="auth-screen" id="authScreen">
+
+  <div class="auth-card">
+
+    <div class="auth-brand">
+      <span class="brand-mark">◈</span>
+      <h1>STONIC AI</h1>
+      <p>AURA CORE / AUTHENTICATION</p>
+    </div>
+
+    <h2 id="authTitle">Welcome Back</h2>
+    <p class="auth-subtitle" id="authSubtitle">
+      Sign in to access your personal AI assistant.
+    </p>
+
+    <button type="button" id="googleLoginButton" class="google-login">
+      <span>G</span>
+      Continue with Google
+    </button>
+
+    <div class="auth-divider">
+      <span>OR CONTINUE WITH EMAIL</span>
+    </div>
+
+    
+      <form id="authForm">
+
+      <label for="authEmail">EMAIL ADDRESS</label>
+      <input
+        type="email"
+        id="authEmail"
+        placeholder="you@example.com"
+        required
+      >
+
+      <label for="authPassword">PASSWORD</label>
+      <input
+        type="password"
+        id="authPassword"
+        placeholder="Enter your password"
+        minlength="6"
+        required
+      >
+        
+      <button type="submit" id="authSubmitButton">
+        SIGN IN
+      </button>
+
+    </form>
+    
+
+    <p class="auth-message" id="authMessage" role="status"></p>
+
+    <p class="auth-switch">
+      <span id="authSwitchText">Don't have an account?</span>
+      <button type="button" id="authSwitchButton">
+        Create Account
+      </button>
+    </p>
+
+  </div>
+
+</section>
+
+  <main class="shell" id="appShell" hidden>
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark">◈</span>
@@ -49,6 +115,14 @@
         </div>
       </div>
 
+
+<button id="newChatButton" class="secondary">
+  + NEW CHAT
+</button>
+
+<button id="clearMemoryButton" class="secondary">
+  CLEAR MEMORY
+</button>
       <form id="chatForm">
         <input id="messageInput" autocomplete="off"
           placeholder="Type a message to AURA..." maxlength="1200">
@@ -117,9 +191,15 @@
       </div>
     </section>
   </div>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="/static/js/api.js"></script>
-  <script src="/static/js/visualizer.js"></script>
-  <script src="/static/js/app.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/visualizer.js"></script>
+<script src="/static/js/memory.js"></script>
+<script src="/static/js/chat_manager.js"></script>
+<script src="/static/js/app.js"></script>
+
 </body>
 </html>

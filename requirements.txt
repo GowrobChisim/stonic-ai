@@ -3,4 +3,4 @@ python-dotenv>=1.0,<2
 elevenlabs>=2.0,<3
 requests>=2.32,<3
 google-genai
-requests
+supabase>=2.0,<3.0

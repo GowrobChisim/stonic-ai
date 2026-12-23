@@ -37,5 +37,16 @@ const API = {
     }
 
     return URL.createObjectURL(await response.blob());
+  },
+
+  async googleLogin() {
+    const response = await fetch("/api/auth/google");
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Google login failed");
+    }
+
+    window.location.href = data.url;
   }
 };

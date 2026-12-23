@@ -158,3 +158,209 @@ body[data-state="speaking"] .wave span{animation:bars .35s ease-in-out infinite 
     flex-direction: column;
   }
 }
+
+
+
+/* =========================
+   AUTHENTICATION SCREEN
+========================= */
+
+[hidden] {
+  display: none !important;
+}
+
+.auth-screen {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px;
+  border: 1px solid rgba(101, 230, 255, 0.2);
+  border-radius: 18px;
+  background: rgba(5, 13, 27, 0.94);
+  box-shadow: 0 0 60px rgba(30, 130, 255, 0.12);
+  backdrop-filter: blur(20px);
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.auth-brand .brand-mark {
+  display: block;
+  color: var(--cyan);
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.auth-brand h1 {
+  font-size: 23px;
+  letter-spacing: 4px;
+  margin: 0;
+  color: #e8f8ff;
+}
+
+.auth-brand p {
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 9px;
+}
+
+.auth-card h2 {
+  color: #f1f8ff;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  color: #8295aa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.google-login,
+#authSubmitButton {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.google-login {
+  color: #eaf5ff;
+  background: #101e31;
+  border: 1px solid #29425c;
+  font-size: 12px;
+}
+
+.google-login span {
+  margin-right: 10px;
+  color: #65e6ff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.google-login:hover {
+  border-color: var(--cyan);
+  background: #142941;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0;
+  color: #63778d;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #203348;
+}
+
+.form-section{
+  display: grid;
+  grid-template-columns: repeat(1,1fr);
+}
+
+#authForm {
+  display: flex;
+  flex-direction: column; /* সব এলিমেন্ট নিচে নিচে সাজাবে */
+  width: 100%;
+  height: auto; /* ফিক্সড হাইট থাকলে তা রিসেট করবে */
+  overflow: visible; /* বাটন কেটে যাওয়া বন্ধ করবে */
+}
+
+#authForm label {
+  display: block; /* লেবেলকে পুরো লাইন জুড়ে রাখবে */
+  color: #8ca8c0;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  margin: 17px 0 8px;
+  text-align: left;
+}
+
+#authForm input {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 13px;
+  box-sizing: border-box; /* প্যাডিংয়ের কারণে ইনপুট যেন বাইরে বের না হয়ে যায় */
+  border: 1px solid #263d55;
+  border-radius: 7px;
+  outline: none;
+  background: #081321;
+  color: #eaf8ff;
+  font-size: 13px;
+}
+
+#authForm input:focus {
+  border-color: var(--cyan, #65e6ff);
+  box-shadow: 0 0 12px rgba(101, 230, 255, 0.12);
+}
+
+#authSubmitButton {
+  width: 100%;
+  min-height: 45px;
+  margin-top: 25px;
+  color: #04101b;
+  background: linear-gradient(100deg, #65e6ff, #398cff);
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#authSubmitButton:hover {
+  filter: brightness(1.12);
+}
+
+.auth-message {
+  min-height: 18px;
+  margin-top: 16px;
+  color: var(--cyan);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.auth-switch {
+  margin-top: 15px;
+  text-align: center;
+  color: #8295aa;
+  font-size: 11px;
+}
+
+#authSwitchButton {
+  border: none;
+  background: none;
+  color: var(--cyan);
+  cursor: pointer;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 27px 21px;
+  }
+}

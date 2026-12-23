@@ -18,7 +18,7 @@ const settingsNote = document.getElementById("settingsNote");
 
 let currentAudio = null;
 let currentAudioUrl = null;
-let conversationHistory = [];
+let conversationHistory = Memory.load();
 
 const defaultSettings = {
   voice: "current",
@@ -104,6 +104,18 @@ function addMessage(who, text) {
   conversation.append(item);
   conversation.scrollTop = conversation.scrollHeight;
 }
+
+function restoreConversation() {
+  for (const item of conversationHistory) {
+    if (item.role === "user") {
+      addMessage("YOU", item.text);
+    } else if (item.role === "model") {
+      addMessage("AURA", item.text);
+    }
+  }
+}
+
+restoreConversation();
 
 function stopCurrentAudio() {
   if (currentAudio) {
@@ -247,6 +259,15 @@ form.addEventListener("submit", async (event) => {
   input.value = "";
   addMessage("YOU", message);
 
+  conversationHistory.push({
+  role: "user",
+  text: message
+});
+
+conversationHistory = conversationHistory.slice(-20);
+
+Memory.save(conversationHistory);
+
   setAssistantState("thinking", "AURA is processing your message...");
 
   try {
@@ -255,13 +276,15 @@ form.addEventListener("submit", async (event) => {
     addMessage("AURA", result.reply);
 
     // Save this conversation for future messages
-    conversationHistory.push(
-      { role: "user", text: message },
-      { role: "model", text: result.reply }
-    );
+    conversationHistory.push({
+  role: "model",
+  text: result.reply
+});
 
     // Keep only the latest 20 messages
     conversationHistory = conversationHistory.slice(-20);
+
+    Memory.save(conversationHistory);
 
     await speak(result.reply);
 
@@ -389,3 +412,19 @@ stopSpeakingButton.addEventListener("click", () => {
 
   setAssistantState("idle", "AURA is ready.");
 });
+
+
+Auth.init()
+  .then((user) => {
+    if (user) {
+      console.log("AURA authenticated:", user.email);
+    } else {
+      console.log("AURA: No active session.");
+    }
+  })
+  .catch((error) => {
+    console.error("AURA authentication error:", error);
+  });
+
+
+ChatManager.init();

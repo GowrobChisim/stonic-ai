@@ -31,3 +31,7 @@ class Config:
     CARTESIA_FEMALE_VOICE_ID = os.getenv(
         "CARTESIA_FEMALE_VOICE_ID", ""
     )
+
+    # Supabase
+    SUPABASE_URL = os.getenv("SUPABASE_URL", "")
+    SUPABASE_KEY = os.getenv("SUPABASE_KEY", "")
