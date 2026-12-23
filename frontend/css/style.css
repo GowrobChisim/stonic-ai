@@ -25,3 +25,136 @@ body[data-state="speaking"] .wave span{animation:bars .35s ease-in-out infinite 
 .wave span:nth-child(3n){animation-delay:.15s!important}.wave span:nth-child(2n){animation-delay:.3s!important}
 @keyframes idle{50%{transform:scale(1.035)}}@keyframes spin{to{transform:rotate(338deg)}}@keyframes listening{50%{transform:scale(1.1)}}@keyframes thinking{50%{transform:scale(.92) rotate(8deg)}}@keyframes speaking{to{transform:scale(1.12)}}@keyframes bars{to{height:24px}}
 @media(max-width:600px){.shell{padding:20px 18px}.hero{padding-top:55px}.orb-wrap{transform:scale(.9);margin:0 auto}.actions{flex-direction:column}.conversation{height:100px}}
+
+
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.settings-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #294254;
+  border-radius: 8px;
+  background: #0b1722;
+  color: var(--cyan);
+  font-size: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.settings-button:hover {
+  background: #12334b;
+  box-shadow: 0 0 18px #36cfff44;
+}
+
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #02060bdc;
+  backdrop-filter: blur(9px);
+}
+
+.settings-overlay[hidden] {
+  display: none;
+}
+
+.settings-panel {
+  width: min(430px, 100%);
+  padding: 26px;
+  border: 1px solid #28516a;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #102131, #07111c);
+  box-shadow: 0 0 55px #168dff22;
+}
+
+.settings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 26px;
+}
+
+.settings-heading h2 {
+  margin: 8px 0 0;
+  font-size: 25px;
+}
+
+.close-settings {
+  border: 0;
+  background: transparent;
+  color: #9bb6c8;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.settings-panel label {
+  display: block;
+  margin: 17px 0 8px;
+  color: var(--cyan);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.3px;
+}
+
+.settings-panel select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #294b61;
+  border-radius: 6px;
+  outline: none;
+  background: #091522;
+  color: #eaf7ff;
+  font: 12px Manrope;
+}
+
+.settings-panel select:focus {
+  border-color: var(--cyan);
+}
+
+.settings-note {
+  min-height: 34px;
+  margin: 18px 0;
+  color: #829bad;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.settings-actions button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 6px;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .header-right {
+    gap: 9px;
+  }
+
+  .system {
+    font-size: 8px;
+  }
+
+  .settings-panel {
+    padding: 20px;
+  }
+
+  .settings-actions {
+    flex-direction: column;
+  }
+}

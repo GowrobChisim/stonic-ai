@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,8 +11,14 @@
   <div class="grid-bg"></div>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">◈</span><div><b>STONIC AI</b><small>AURA CORE / LOCAL SYSTEM</small></div></div>
-      <div class="system"><i></i> SYSTEM ONLINE</div>
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <div><b>STONIC AI</b><small>AURA CORE / LOCAL SYSTEM</small></div>
+      </div>
+      <div class="header-right">
+        <div class="system"><i></i> SYSTEM ONLINE</div>
+        <button id="settingsButton" class="settings-button" aria-label="Voice settings">⚙</button>
+      </div>
     </header>
 
     <section class="hero">
@@ -36,20 +43,81 @@
 
     <section class="console">
       <div class="conversation" id="conversation">
-        <div class="message aura-message"><small>AURA</small><p>Core systems initialized. Voice output is ready when configured.</p></div>
+        <div class="message aura-message">
+          <small>AURA</small>
+          <p>Core systems initialized. Voice output is ready when configured.</p>
+        </div>
       </div>
+
       <form id="chatForm">
-        <input id="messageInput" autocomplete="off" placeholder="Type a message to AURA..." maxlength="1200">
+        <input id="messageInput" autocomplete="off"
+          placeholder="Type a message to AURA..." maxlength="1200">
         <button class="send" type="submit" aria-label="Send">↑</button>
       </form>
-      <div class="actions">
-        <button id="demoSpeak" class="secondary">TEST VOICE</button>
-        <button id="listenButton" class="primary">◉ &nbsp; LISTENING DEMO</button>
-      </div>
+
+   <div class="actions">
+  <button id="demoSpeak" class="secondary">TEST VOICE</button>
+
+  <button id="listenButton" type="button">
+    🎙 START LISTENING
+  </button>
+
+  <button id="stopSpeaking" type="button" class="secondary">
+    ■ STOP SPEAKING
+  </button>
+</div>
     </section>
 
-    <footer><span>SECURE LOCAL SESSION</span><span>BUILD 0.1.0 · PHASE 1</span></footer>
+    <footer>
+      <span>SECURE LOCAL SESSION</span>
+      <span>BUILD 0.2.0 · VOICE SETTINGS</span>
+    </footer>
   </main>
+
+  <div class="settings-overlay" id="settingsOverlay" hidden>
+    <section class="settings-panel" role="dialog"
+      aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-heading">
+        <div>
+          <p class="eyebrow">AURA CONFIGURATION</p>
+          <h2 id="settingsTitle">Voice Settings</h2>
+        </div>
+        <button id="closeSettings" class="close-settings"
+          aria-label="Close settings">×</button>
+      </div>
+
+      <label for="voiceSelect">VOICE PROFILE</label>
+      <select id="voiceSelect">
+        <option value="current">Current Voice</option>
+        <option value="male">Male Voice</option>
+        <option value="female">Female Voice</option>
+      </select>
+
+      <label for="languageSelect">LANGUAGE</label>
+      <select id="languageSelect">
+        <option value="auto">Auto detect</option>
+        <option value="en">English</option>
+        <option value="bn">বাংলা</option>
+      </select>
+
+      <label for="speedSelect">SPEAKING SPEED</label>
+      <select id="speedSelect">
+        <option value="0.85">Slow</option>
+        <option value="1">Normal</option>
+        <option value="1.15">Fast</option>
+      </select>
+
+      <p class="settings-note" id="settingsNote">
+        Current Voice uses the voice already configured in your environment.
+      </p>
+
+      <div class="settings-actions">
+        <button id="testSelectedVoice" class="secondary">TEST VOICE</button>
+        <button id="saveSettings" class="primary">SAVE SETTINGS</button>
+      </div>
+    </section>
+  </div>
+
   <script src="/static/js/api.js"></script>
   <script src="/static/js/visualizer.js"></script>
   <script src="/static/js/app.js"></script>
